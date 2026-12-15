@@ -1,0 +1,89 @@
+{
+  "n": 571,
+  "duplicate_sensitivity_n": 569,
+  "duplicate_sensitivity_r": 0.5062157895650189,
+  "missing_platform": 1,
+  "duplicate_response_patterns": 2,
+  "sha256": "b09c78d4d5b3d7408fa99418ab4b3d2d3664990b6c4ff9a7e23590194f690490",
+  "alpha": {
+    "addiction": 0.8586826106104571,
+    "procrastination": 0.893472966419811,
+    "self_control": 0.8614927936853296,
+    "impulsivity": 0.8309629508217271
+  },
+  "pearson_r": 0.5076284102101919,
+  "pearson_p": 9.96711635497701e-39,
+  "pearson_ci": [
+    0.44407179790800416,
+    0.5661021391112734
+  ],
+  "pearson_boot_ci": [
+    0.4522778264863602,
+    0.5617048780649816
+  ],
+  "spearman_r": 0.5178751016230031,
+  "spearman_p": 1.6922492166825796e-40,
+  "duration_rho": 0.21202149139034415,
+  "duration_p": 3.161971894384883e-07,
+  "high_n": 189,
+  "low_n": 59,
+  "delta": 0.5152901085104471,
+  "welch_t": 4.923795218733946,
+  "welch_df": 87.78731614511636,
+  "welch_p": 3.95064543281463e-06,
+  "welch_ci": [
+    0.3073071717914272,
+    0.723273045229467
+  ],
+  "adjusted": {
+    "beta": 0.4899371103367688,
+    "lo": 0.41845551003212067,
+    "hi": 0.5614187106414169,
+    "p": 3.8398641821761673e-41,
+    "r2": 0.30143934289004914
+  },
+  "exploratory": {
+    "beta": 0.31771816985027024,
+    "lo": 0.24648650914243292,
+    "hi": 0.38894983055810756,
+    "p": 2.2876366200466955e-18,
+    "r2": 0.4406220533180246
+  },
+  "quadratic_p": 0.023406674193550418,
+  "max_cook": 0.0371501257822796,
+  "r_without_max_cook": 0.5110727447548387,
+  "score_at_bounds": 1,
+  "gender_counts": {
+    "Female": 346,
+    "Male": 225
+  },
+  "means": {
+    "addiction": 2.4187390542907177,
+    "procrastination": 2.7713153286017143,
+    "self_control": 4.332859019264449,
+    "impulsivity": 2.1382953882078226
+  },
+  "baselines": [
+    {
+      "model": "mean_only",
+      "in_sample_r2": 0.0,
+      "cv_rmse": 0.6738142035731031
+    },
+    {
+      "model": "addiction_only",
+      "in_sample_r2": 0.2576866028525271,
+      "cv_rmse": 0.580758772700377
+    },
+    {
+      "model": "demographics_only",
+      "in_sample_r2": 0.04132420490641209,
+      "cv_rmse": 0.6691450496705789
+    },
+    {
+      "model": "combined",
+      "in_sample_r2": 0.30143934289004914,
+      "cv_rmse": 0.5722325371339122
+    }
+  ],
+  "overlap_sensitivity_r": 0.4740306771608039
+}

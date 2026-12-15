@@ -1,0 +1,1 @@
+PASS: expected JSON/CSV, independent Pearson/alpha/Welch, Monte Carlo logs, grouped folds, workbook hash and manuscript anchors.

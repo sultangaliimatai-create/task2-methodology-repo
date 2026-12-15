@@ -1,0 +1,76 @@
+column,source_question,english_gloss,scale_min,scale_max,reverse
+addiction_1,KVB1.  Kısa videolar izlemeye planladığımdan daha fazla zaman harcarım,Spend more time watching short videos than planned,1,5,False
+addiction_2,KVB2.   Kısa videolar izlemek için tamamlanması gereken görevleri ihmal ederim,Neglect tasks to watch short videos,1,5,False
+addiction_3,"KVB3.    Kısa videolar izlemek için duyduğum heyecan veya merak, diğer sosyal etkileşimler için duyduğum istekten çok daha yüksektir",More excitement or curiosity for videos than social interactions,1,5,False
+addiction_4,KVB4.     Kısa video izleme alışkanlığım nedeniyle başkaları benden şikâyetçi olur veya beni eleştirir,Others complain about or criticize my viewing habit,1,5,False
+addiction_5,KVB5.      Kısa videolar izlediğim için okuldaki derslerime devamsızlık yaparım,Miss school classes because of short videos,1,5,False
+addiction_6,KVB6.       Kısa videolar izlemek notlarımın düşmesine neden olur,Short videos cause lower grades,1,5,False
+addiction_7,KVB7.        Kısa video izlerken rahatsız edilirsem sinirlenirim,Get irritated when interrupted while watching,1,5,False
+addiction_8,KVB8.         Kısa videolar izlemek için geceleri uykumdan fedakârlık ederim ,Sacrifice sleep to watch short videos,1,5,False
+addiction_9,KVB9.          Kısa videoları izledikten sonra bile içerikleri hakkında düşünmeden edemem ,Keep thinking about videos after watching,1,5,False
+addiction_10,KVB10.           Kısa videolar izleyemezsem depresif veya karamsar hissederim,Feel depressed or pessimistic when unable to watch,1,5,False
+procrastination_1,AEÖ1.  Derslerimi düzenli olarak çalışırım,Study lessons regularly,1,5,True
+procrastination_2,AEÖ2.   Ödevlerimi/projelerimi genellikle son belirlenen tarihte yetiştiririm,Finish assignments or projects at the deadline,1,5,False
+procrastination_3,AEÖ3.    Daha keyifli şeyler yapmak için ders çalışmayı erken bırakırım,Stop studying early for more enjoyable activities,1,5,False
+procrastination_4,AEÖ4.     Sınavlardan önce konuları tekrar etmeye zamanım kalır,Have time to review before exams,1,5,True
+procrastination_5,AEÖ5.      Ne zaman dersin başına otursam aklıma yapmam gereken başka işler gelir,Think of other tasks when starting to study,1,5,False
+procrastination_6,AEÖ6.   Önemli olsalar bile sınavlara çalışmayı gereksiz yere son güne bırakırım,Leave exam preparation until the last day,1,5,False
+procrastination_7,AEÖ7.    Derslere hazırlanarak gelirim,Come to classes prepared,1,5,True
+procrastination_8,AEÖ8.    Sıkıcı derslere çalışmayı son ana bırakırım,Leave boring subjects until the last minute,1,5,False
+procrastination_9,AEÖ9.   Herhangi bir dersle ilgili verilen okumaları derse okumuş olarak gelirim,Complete assigned readings before class,1,5,True
+procrastination_10,"AEÖ10.    Ders çalışırken bir şey yapmak, birisiyle konuşmak, çay ya da kahve içmek vb. için sık sık ara veririm",Take frequent breaks while studying,1,5,False
+procrastination_11,AEÖ11.   Ödevlerimi/projelerimi zamanında teslim ederim,Submit assignments or projects on time,1,5,True
+procrastination_12,AEÖ12.    Tarihi önceden bildirilmiş olsa bile sınav günü yaklaştığında önceliği olmayan başka işlerle uğraştığım olur,Do low-priority tasks when exams approach,1,5,False
+procrastination_13,AEÖ13.     Kendime bir ders çalışma programı hazırlamışsam ona uyarım,Follow my study schedule,1,5,True
+procrastination_14,AEÖ14.      Önemli derslere çalışmayı bile son güne bırakırım.,Leave even important subjects until the last day,1,5,False
+procrastination_15,AEÖ15.       Çalışmayı son güne bıraktığım için başarısız olduğum derslerim olur,Fail courses because I study at the last minute,1,5,False
+procrastination_16,AEÖ16.        Ödevlerimi/projelerimi zamanında yetiştiremem,Fail to finish assignments on time,1,5,False
+procrastination_17,AEÖ17.    Bir sınavdan önce sınavla ilgili konuları her yönüyle çalışmış olurum,Study all exam topics beforehand,1,5,True
+procrastination_18,AEÖ18.     Ödevlerimi/projelerimi yapmayı önemsiz gerekçelerle son güne bırakırım,Delay assignments for trivial reasons,1,5,False
+procrastination_19,AEÖ19.    Ben derslerimi çalışmayı son ana bırakan ancak bir daha ki sefere çalışmaya zamanında başlayacağım diyen bir öğrenciyim,Leave studying to the last minute despite intending to start earlier next time,1,5,False
+self_control_1,"ÖK1.  Bir şey üzerinde çalıştığım zaman, tüm dikkatimi ona veririm.",Give full attention to a task,1,6,False
+self_control_2,"ÖK2.   Yapmam gereken görevlere, onları sevmesem de odaklanırım.",Focus on required tasks even if disliked,1,6,False
+self_control_3,"ÖK3.    Bir amaç uğruna çalışırken, yaptığım şeyin bilincinde olurum.",Stay aware of actions when working toward a goal,1,6,False
+self_control_4,"ÖK4.     Bir hedef doğrultusunda çalışırken, ilerleyişimi sürekli takip ederim.",Monitor progress toward goals,1,6,False
+self_control_5,"ÖK5.      Zor bir şey üzerinde çalışırken, düşüncelerim üzerinde yoğunlaşırım.",Concentrate thoughts on difficult work,1,6,False
+self_control_6,"ÖK6.      Bir amaç doğrultusunda çalışırken, hangi yolu takip edebileceğimi bilirim.",Know which path to follow toward a goal,1,6,False
+self_control_7,"ÖK7.      Kendim için önemli hedefler belirlediğimde, o hedefleri genellikle başaramam",Usually fail to attain important personal goals,1,6,True
+self_control_8,ÖK8.    Hayatımda karşılaştığım çoğu sorun için net planlar yapma yeteneğine sahip olduğumu düşünmüyorum,Doubt my ability to plan for problems,1,6,True
+self_control_9,ÖK9.     Başardığım hedefler benim için çok şey ifade etmez,Achieved goals mean little to me,1,6,True
+self_control_10,ÖK10.     Plan yapmanın faydasız olduğunu düşünüyorum,Think planning is useless,1,6,True
+self_control_11,ÖK11.    Kendim için oluşturduğum standartlar belirsizdir ve bir görevi nasıl yapmam gerektiği konusunda karar vermem zor olur,Have unclear standards and difficulty deciding how to do a task,1,6,True
+self_control_12,ÖK12.    Başarı sağladığımda kendimi takdir ederim.,Appreciate myself when successful,1,6,False
+self_control_13,ÖK13.    Daha sonra tadını çıkarmak için plan yaparak zor işlere girişirim.,Plan and take on hard work for later enjoyment,1,6,False
+self_control_14,"ÖK14.    Başkaları beni takdir etmese de, ben kendimi sessizce takdir ederim",Appreciate myself even without others recognition,1,6,False
+self_control_15,"ÖK15.   Bir şeyi doğru yaptığımda, bunun tadını çıkarırım",Enjoy doing something correctly,1,6,False
+self_control_16,"ÖK16.  İlerleme sağladığım zaman, kendimi ödüllendiririm",Reward myself for progress,1,6,False
+impulsivity_1,BD1.  İşlerimi dikkatle planlarım ,Plan tasks carefully,1,4,True
+impulsivity_2,BD2.   Düşünmeden iş yaparım ,Act without thinking,1,4,False
+impulsivity_3,BD3.    Hızla karar veririm ,Decide quickly,1,4,False
+impulsivity_4,BD4.    Hiç bir şeyi dert etmem ,Do not worry about things,1,4,False
+impulsivity_5,BD5.     Dikkat etmem ,Do not pay attention,1,4,False
+impulsivity_6,BD6.      Uçuşan düşüncelerim var ,Have racing thoughts,1,4,False
+impulsivity_7,BD7.       Seyahatlerimi çok önceden planlarım ,Plan trips well in advance,1,4,True
+impulsivity_8,BD8.     Kendimi kontrol edebilirim.  ,Can control myself,1,4,True
+impulsivity_9,BD9.    Kolayca konsantre olurum ,Concentrate easily,1,4,True
+impulsivity_10,BD10.     Düzenli para biriktirim ,Save money regularly,1,4,True
+impulsivity_11,BD11.    Derslerde veya oyunlarda  yerimde duramam     ,Cannot sit still in classes or games,1,4,False
+impulsivity_12,BD12.    Dikkatli düşünen birisiyim ,Think carefully,1,4,True
+impulsivity_13,BD13.  İş güvenliğine dikkat ederim  ,Pay attention to job security,1,4,True
+impulsivity_14,BD14.  Düşünmeden bir şeyler söylerim ,Say things without thinking,1,4,False
+impulsivity_15,BD15.  Karmaşık problemler üzerine  düşünmeyi severim.     ,Enjoy thinking about complex problems,1,4,True
+impulsivity_16,BD16.   Sık sık iş değiştiririm ,Change jobs frequently,1,4,False
+impulsivity_17,BD17.   Düşünmeden hareket ederim ,Act without thinking,1,4,False
+impulsivity_18,BD18.   Zor problemler çözmem  gerektiğinde kolayca sıkılırım.     ,Get bored easily by difficult problems,1,4,False
+impulsivity_19,BD19.   Aklıma estiği gibi hareket ederim ,Act on a whim,1,4,False
+impulsivity_20,BD20.   Düşünerek hareket ederim ,Act thoughtfully,1,4,True
+impulsivity_21,BD21.   Sıklıkla evimi değiştiririm ,Move house frequently,1,4,False
+impulsivity_22,BD22.   Düşünmeden alışveriş yaparım ,Shop without thinking,1,4,False
+impulsivity_23,BD23.   Aynı anda sadece bir tek şey düşünebilirim. ,Can think about only one thing at a time,1,4,False
+impulsivity_24,BD24.  Hobilerimi değiştiririm ,Change hobbies,1,4,False
+impulsivity_25,BD25.  Kazandığımdan daha fazla harcarım. ,Spend more than I earn,1,4,False
+impulsivity_26,BD26.   Düşünürken sıklıkla zihnimde  konuyla ilgisiz düşünceler oluşur.     ,Have unrelated thoughts while thinking,1,4,False
+impulsivity_27,BD27.   Şu an ile gelecekten daha fazla  ilgilenirim.   ,More interested in present than future,1,4,False
+impulsivity_28,BD28.    Derslerde veya sinemada rahat oturamam.  ,Cannot sit comfortably in class or cinema,1,4,False
+impulsivity_29,BD29.   Yap-boz/puzzle çözmeyi severim ,Like solving puzzles,1,4,True
+impulsivity_30,BD30.    Geleceğini düşünen birisiyim ,Think about the future,1,4,True
