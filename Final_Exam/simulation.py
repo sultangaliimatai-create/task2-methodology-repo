@@ -53,17 +53,18 @@ def figures(x,y,g,groups,mc):
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':160})
     def save(fig,name):
         fig.tight_layout(); fig.savefig(ROOT/f'figures/{name}.png',dpi=250,bbox_inches='tight'); fig.savefig(ROOT/f'figures/{name}.pdf',bbox_inches='tight'); plt.close(fig)
-    fig,ax=plt.subplots(figsize=(6.6,1.65)); ax.axis('off'); labels=['Generate\n120 records','Validate\n& group','Estimate\nr, difference, CI','Repeat\npositive / null'];
+    fig,ax=plt.subplots(figsize=(8.4,1.65)); ax.axis('off'); labels=['Generate\n120 records','Validate\n& group','Estimate\nr, difference, CI','Repeat\npositive / null'];
     for i,l in enumerate(labels):
         px=.12+i*.25; ax.text(px,.5,l,ha='center',va='center',bbox=dict(boxstyle='round,pad=.55',fc='#e8f1f7',ec='#286786'),transform=ax.transAxes)
         if i<3: ax.annotate('',xy=(px+.16,.5),xytext=(px+.10,.5),xycoords='axes fraction',arrowprops=dict(arrowstyle='->',color='#286786'))
     save(fig,'workflow')
     fig,ax=plt.subplots(figsize=(5.4,3.0)); grid=np.linspace(x.min(),x.max(),100); rng=np.random.default_rng(42); idx=rng.integers(0,len(x),(B,len(x))); lines=np.array([np.polyval(np.polyfit(x[i],y[i],1),grid) for i in idx if np.ptp(x[i])>0]); lo,hi=np.quantile(lines,[.025,.975],axis=0); ax.scatter(x,y,s=18,alpha=.58,color='#286786'); ax.plot(grid,np.polyval(np.polyfit(x,y,1),grid),c='#152e44'); ax.fill_between(grid,lo,hi,alpha=.23,color='#286786'); ax.set(xlabel='Viewing hours/day',ylabel='Generated score (1–5)',ylim=(.9,5.1)); save(fig,'scatter')
     fig,ax=plt.subplots(figsize=(5.4,3.0)); vals=[y[g==name] for name in ['Baseline','Middle','Heavy']]; ax.boxplot(vals,tick_labels=[f'{r["group"]}\n(n={r["n"]})' for r in groups],patch_artist=True,boxprops=dict(facecolor='#d4e5ee')); means=np.array([r['mean'] for r in groups]); ax.errorbar([1,2,3],means,yerr=[means-[r['lo'] for r in groups],[r['hi'] for r in groups]-means],fmt='D',c='#b8512e',capsize=4); ax.set(ylabel='Generated score (1–5)',ylim=(.9,5.1)); save(fig,'groups')
-    fig,axs=plt.subplots(1,2,figsize=(7,2.85));
+    plt.rcParams.update({'font.size':12})
+    fig,axs=plt.subplots(1,2,figsize=(6.4,3.1));
     for name,color in [('Positive','#286786'),('Null','#b8512e')]:
         v=mc[mc.scenario==name]; axs[0].hist(v.r,bins=np.linspace(-.4,.8,41),density=True,histtype='step',lw=1.8,label=name,color=color); axs[1].hist(v.delta.dropna(),bins=np.linspace(-1,2,41),density=True,histtype='step',lw=1.8,label=name,color=color)
-    for ax,label in zip(axs,['Pearson r','Heavy − baseline (points)']): ax.axvline(0,color='gray',ls='--',lw=.8); ax.set(xlabel=label,ylabel='Density'); ax.legend(frameon=False,fontsize=8)
+    for ax,label in zip(axs,['Pearson r','Difference (points)']): ax.axvline(0,color='gray',ls='--',lw=.8); ax.set(xlabel=label,ylabel='Density'); ax.legend(frameon=False,fontsize=10)
     save(fig,'robustness')
 
 def main():

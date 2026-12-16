@@ -1,10 +1,13 @@
+Zenodo unavailable or changed: HTTP Error 403: Forbidden
+Using IRW v4.0 (no timestamps).
+Source: IRW v4.0
 {
   "n": 571,
   "duplicate_sensitivity_n": 569,
   "duplicate_sensitivity_r": 0.5062157895650189,
   "missing_platform": 1,
   "duplicate_response_patterns": 2,
-  "sha256": "b09c78d4d5b3d7408fa99418ab4b3d2d3664990b6c4ff9a7e23590194f690490",
+  "survey_sha256": "ee2efd0d0e6fb52ce429bbc054f10ee2ad91868a978e1aa1958f7f97fce20c20",
   "alpha": {
     "addiction": 0.8586826106104571,
     "procrastination": 0.893472966419811,
@@ -85,6 +88,13 @@
       "cv_rmse": 0.5722325371339122
     }
   ],
+  "rank_gap": {
+    "estimate": 0.30585361023265895,
+    "ci": [
+      0.21615043237264303,
+      0.3925185676701404
+    ]
+  },
   "overlap_sensitivity_r": 0.4740306771608039
 }
 duration   n     mean       sd   median       lo       hi

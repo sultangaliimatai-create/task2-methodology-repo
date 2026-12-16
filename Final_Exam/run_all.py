@@ -8,6 +8,6 @@ steps=[(['analysis.py'],'run_log.txt'),(['simulation.py'],'simulation_run_log.tx
 for args,log in steps:
     print('Running',*args,flush=True)
     with (ROOT/'results'/log).open('w',encoding='utf-8') as f:
-        subprocess.run([sys.executable,*args],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,check=True)
+        subprocess.run([sys.executable,'-X','utf8',*args],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,check=True)
     print('PASS:',log,flush=True)
 print(f'All checks passed in {time.perf_counter()-start:.2f} seconds.')

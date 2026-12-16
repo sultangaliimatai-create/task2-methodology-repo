@@ -1,1 +1,2 @@
-PASS: expected JSON/CSV, independent Pearson/alpha/Welch, Monte Carlo logs, grouped folds, workbook hash and manuscript anchors.
+Using IRW v4.0 (no timestamps).
+PASS: expected JSON/CSV, independent Pearson/alpha/Welch, Monte Carlo logs, grouped folds, survey digest, CV RMSE and paired rank gap and manuscript anchors.

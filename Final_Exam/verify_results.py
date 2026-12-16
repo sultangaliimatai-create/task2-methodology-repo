@@ -36,7 +36,9 @@ def main():
         s=mc[mc.scenario==row.scenario]; assert len(s)==2000
         compare(row.pearson_reject,float((s.r_p<.05).mean()),'MC Pearson'); compare(row.welch_reject,float((s.welch_p.dropna()<.05).mean()),'MC Welch')
     # Fold integrity: identical patterns must never occur across train/test folds.
-    raw=pd.read_excel(ROOT/'data/source.xlsx'); hashes=pd.util.hash_pandas_object(raw.iloc[:,1:],index=False); folds=pd.read_csv(ROOT/'results/cv_folds.csv'); assert folds.respondent_id.tolist()==list(range(1,572)); assert len(folds.fold.unique())==5; assert pd.DataFrame({'pattern':hashes,'fold':folds.fold}).groupby('pattern').fold.nunique().max()==1
+    from survey_source import read_survey, digest
+    from analysis import SCALES,LABELS
+    raw=read_survey(LABELS); hashes=pd.util.hash_pandas_object(raw.iloc[:,1:],index=False); folds=pd.read_csv(ROOT/'results/cv_folds.csv'); assert folds.respondent_id.tolist()==list(range(1,572)); assert len(folds.fold.unique())==5; assert pd.DataFrame({'pattern':hashes,'fold':folds.fold}).groupby('pattern').fold.nunique().max()==1
     # Verify all 42,825 item recodes, not just selected examples.
     from analysis import SCALES,LABELS
     for (name,start,k,reverse),labels in zip(SCALES,LABELS):
@@ -46,9 +48,28 @@ def main():
             if i in reverse: actual=len(labels)+1-actual
             np.testing.assert_array_equal(actual,d[f'{name}_{i}'].to_numpy())
         np.testing.assert_allclose(d[name],d[[f'{name}_{i}' for i in range(1,k+1)]].mean(axis=1),rtol=0,atol=1e-12)
-    assert hashlib.sha256((ROOT/'data/source.xlsx').read_bytes()).hexdigest()==m['sha256']
+    assert digest(raw)==m['survey_sha256']
+    rho_gap=stats.spearmanr(x,y).statistic-stats.spearmanr(d.duration_rank,y).statistic
+    compare(m['rank_gap']['estimate'],rho_gap,'rank gap')
+    # Independent least-squares reconstruction on the saved fold assignments.
+    demo=pd.get_dummies(d[['gender','study_year','income']].astype(str),drop_first=True,dtype=float).to_numpy()
+    one=np.ones(len(y))
+    designs={'mean_only':one[:,None], 'demographics_only':np.c_[one,demo],
+             'addiction_only':np.c_[one,x], 'combined':np.c_[one,demo,x]}
+    for row in m['baselines']:
+        design=designs[row['model']]
+        pred=np.empty(len(y))
+        for f in range(1,6):
+            test=folds.fold.to_numpy()==f
+            coefs=np.linalg.lstsq(design[~test],y[~test],rcond=None)[0]
+            pred[test]=design[test]@coefs
+        compare(row['cv_rmse'],np.sqrt(np.mean((y-pred)**2)),row['model'])
     # Check rounded anchor values in editable manuscript, independently of snapshot.
-    tex=(ROOT/'paper/main.tex').read_text();
+    tex=(ROOT/'paper/main.tex').read_text(encoding='utf-8');
     for anchor in [f"r={m['pearson_r']:.3f}",f"{m['delta']:.3f}",f"{m['adjusted']['beta']:.3f}",f"{m['overlap_sensitivity_r']:.3f}",f"{m['baselines'][0]['cv_rmse']:.3f}".lstrip('0'),f"{m['baselines'][3]['cv_rmse']:.3f}".lstrip('0')]: assert anchor in tex,anchor
-    print('PASS: expected JSON/CSV, independent Pearson/alpha/Welch, Monte Carlo logs, grouped folds, workbook hash and manuscript anchors.')
+    for value in [m['rank_gap']['estimate'],*m['rank_gap']['ci']]:
+        assert f"{value:.3f}" in tex
+    for row in m['baselines']:
+        assert f"{row['in_sample_r2']:.3f}"[1:]+" & "+f"{row['cv_rmse']:.3f}"[1:] in tex
+    print('PASS: expected JSON/CSV, independent Pearson/alpha/Welch, Monte Carlo logs, grouped folds, survey digest, CV RMSE and paired rank gap and manuscript anchors.')
 if __name__=='__main__': main()

@@ -1,7 +1,7 @@
 """Secondary analysis of published questionnaire data (Torun & Zorlu, 2026)."""
 from pathlib import Path
 import hashlib, json, sys, platform, importlib.metadata
-from urllib.request import urlretrieve
+from survey_source import SOURCE, read_survey, digest
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -10,9 +10,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parent
-SOURCE=ROOT/'data/source.xlsx'
-SOURCE_URL='https://zenodo.org/records/24116589/files/%C3%87al%C4%B1%C5%9Fma%20verileri.xlsx?download=1'
-SOURCE_SHA='b09c78d4d5b3d7408fa99418ab4b3d2d3664990b6c4ff9a7e23590194f690490'
 LABELS=[['Tamamen Katılmıyorum.','Katılmıyorum','Kısmen Katılıyorum.','Katılıyorum','Tamamen Katılıyorum.'],['Beni hiç yansıtmıyor','Beni çok az yansıtıyor','Beni biraz yansıtıyor','Beni çoğunlukla yansıtıyor','Beni tamamen yansıtıyor'],['Beni hiç tanımlamıyor.','Beni çoğunlukla tanımlamıyor.','Beni pek tanımlamıyor.','Beni biraz tanımlıyor.','Beni büyük ölçüde tanımlıyor.','Beni tamamıyla tanımlıyor.'],['Nadiren/Hiçbir zaman','Bazen','Sıklıkla','Hemen herzaman/Herzaman']]
 SCALES=[('addiction',6,10,[]),('procrastination',16,19,[1,4,7,9,11,13,17]),('self_control',35,16,[7,8,9,10,11]),('impulsivity',51,30,[1,7,8,9,10,12,13,15,20,29,30])]
 DURATION={'1 saatten az':'<1 h','1-3 saat arası':'1–3 h','4-6 saat arası':'4–6 h','7 saat ve üzeri':'7+ h'}
@@ -24,18 +21,12 @@ def boot(a,rng):
     a=np.asarray(a); return np.quantile(rng.choice(a,(2000,len(a)),replace=True).mean(1),[.025,.975])
 def analyze(path=SOURCE):
     for p in ['data','results','figures']: (ROOT/p).mkdir(exist_ok=True)
-    if not Path(path).exists():
-        if Path(path)!=SOURCE: raise FileNotFoundError(path)
-        try: urlretrieve(SOURCE_URL, SOURCE)
-        except Exception as exc: raise RuntimeError('Download the source from the DOI and save as data/source.xlsx') from exc
-    if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=SOURCE_SHA:
-        raise ValueError('Unexpected workbook version: compare the source SHA-256 with README')
-    x=pd.read_excel(path)
+    x=read_survey(LABELS,path)
+    print("Source:", "IRW v4.0" if x.columns[0]=="timestamp_unavailable" else "original Excel")
     if x.shape != (571,81): raise ValueError(f"Unexpected workbook shape: {x.shape}")
     d=pd.DataFrame({'respondent_id':np.arange(1,len(x)+1),'gender':x.iloc[:,1].map({'Kadın':'Female','Erkek':'Male'}),'study_year':x.iloc[:,2].str.extract(r'(\d)')[0].astype(int),'income':x.iloc[:,3].map({'Alt':'Low','Orta':'Middle','Üst':'High'}),'platform':x.iloc[:,4].replace({'Instagran Reels':'Instagram Reels','Tiktok':'TikTok','Whatsapp':'WhatsApp','Youtube Shorts':'YouTube Shorts'}),'duration':x.iloc[:,5].map(DURATION)})
     d['duration_rank']=d.duration.map(dict(zip(ORDER,range(1,5))))
     if not d[['gender','study_year','income','duration_rank']].notna().all().all(): raise ValueError('Missing or unknown required demographic/duration response')
-    if x.iloc[:,0].isna().any() or x.iloc[:,0].duplicated().any(): raise ValueError('Missing or duplicate timestamp: inspect rather than auto-delete')
     reliability={}; codebook=[]
     for (name,start,k,reverse),labels in zip(SCALES,LABELS):
         a=x.iloc[:,start:start+k].apply(lambda col:col.map(dict(zip(labels,range(1,len(labels)+1)))))
@@ -48,6 +39,15 @@ def analyze(path=SOURCE):
     rng=np.random.default_rng(42); y=d.procrastination; a=d.addiction
     r=stats.pearsonr(a,y); ci=r.confidence_interval(); s=stats.spearmanr(a,y); dur=stats.spearmanr(d.duration_rank,y)
     idx=rng.integers(0,len(d),(2000,len(d))); br=np.array([np.corrcoef(a.to_numpy()[i],y.to_numpy()[i])[0,1] for i in idx]); bci=np.quantile(br,[.025,.975])
+    # Paired, respondent-level bootstrap: the two correlations share an outcome.
+    # Re-rank within each draw, including ties in the four duration categories.
+    def ranked(values):
+        ranks = stats.rankdata(values.to_numpy()[idx], axis=1)
+        centered = ranks - ranks.mean(axis=1, keepdims=True)
+        return centered / np.linalg.norm(centered, axis=1, keepdims=True)
+    diff = ((ranked(a) - ranked(d.duration_rank)) * ranked(y)).sum(axis=1)
+    gap = dict(estimate=float(s.statistic-dur.statistic),
+               ci=np.quantile(diff,[.025,.975]).tolist())
     groups=[]
     for g in ORDER:
         v=y[d.duration==g]; lo,hi=boot(v,rng); groups.append(dict(duration=g,n=len(v),mean=v.mean(),sd=v.std(),median=v.median(),lo=lo,hi=hi))
@@ -57,7 +57,7 @@ def analyze(path=SOURCE):
     extended=smf.ols('procrastination ~ addiction + C(gender) + C(study_year) + C(income) + self_control + impulsivity',d).fit(cov_type='HC3')
     base=smf.ols('procrastination ~ addiction',d).fit(); quad=smf.ols('procrastination ~ addiction + I(addiction**2)',d).fit(cov_type='HC3'); cooks=base.get_influence().cooks_distance[0]; k=int(np.argmax(cooks)); omit=stats.pearsonr(a.drop(k),y.drop(k)).statistic
     def reg(m): return dict(beta=m.params['addiction'],lo=m.conf_int().loc['addiction',0],hi=m.conf_int().loc['addiction',1],p=m.pvalues['addiction'],r2=m.rsquared)
-    unique=~x.iloc[:,1:].duplicated(); sensitivity=stats.pearsonr(a[unique],y[unique]); metrics=dict(n=len(d),duplicate_sensitivity_n=int(unique.sum()),duplicate_sensitivity_r=sensitivity.statistic,missing_platform=int(d.platform.isna().sum()),duplicate_response_patterns=int(x.iloc[:,1:].duplicated().sum()),sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),alpha=reliability,pearson_r=r.statistic,pearson_p=r.pvalue,pearson_ci=list(ci),pearson_boot_ci=list(bci),spearman_r=s.statistic,spearman_p=s.pvalue,duration_rho=dur.statistic,duration_p=dur.pvalue,high_n=len(high),low_n=len(low),delta=high.mean()-low.mean(),welch_t=w.statistic,welch_df=w.df,welch_p=w.pvalue,welch_ci=list(wc),adjusted=reg(model),exploratory=reg(extended),quadratic_p=quad.pvalues['I(addiction ** 2)'],max_cook=float(cooks.max()),r_without_max_cook=omit,score_at_bounds=int(y.isin([1,5]).sum()),gender_counts=d.gender.value_counts().to_dict(),means={c:float(d[c].mean()) for c in reliability})
+    unique=~x.iloc[:,1:].duplicated(); sensitivity=stats.pearsonr(a[unique],y[unique]); metrics=dict(n=len(d),duplicate_sensitivity_n=int(unique.sum()),duplicate_sensitivity_r=sensitivity.statistic,missing_platform=int(d.platform.isna().sum()),duplicate_response_patterns=int(x.iloc[:,1:].duplicated().sum()),survey_sha256=digest(x),alpha=reliability,pearson_r=r.statistic,pearson_p=r.pvalue,pearson_ci=list(ci),pearson_boot_ci=list(bci),spearman_r=s.statistic,spearman_p=s.pvalue,duration_rho=dur.statistic,duration_p=dur.pvalue,high_n=len(high),low_n=len(low),delta=high.mean()-low.mean(),welch_t=w.statistic,welch_df=w.df,welch_p=w.pvalue,welch_ci=list(wc),adjusted=reg(model),exploratory=reg(extended),quadratic_p=quad.pvalues['I(addiction ** 2)'],max_cook=float(cooks.max()),r_without_max_cook=omit,score_at_bounds=int(y.isin([1,5]).sum()),gender_counts=d.gender.value_counts().to_dict(),means={c:float(d[c].mean()) for c in reliability})
     # Baselines: intercept-only, addiction-only, demographic-only, combined.
     formulas={'mean_only':'procrastination ~ 1','addiction_only':'procrastination ~ addiction','demographics_only':'procrastination ~ C(gender) + C(study_year) + C(income)','combined':'procrastination ~ addiction + C(gender) + C(study_year) + C(income)'}
     pattern_ids=pd.util.hash_pandas_object(x.iloc[:,1:],index=False).to_numpy()
@@ -74,6 +74,7 @@ def analyze(path=SOURCE):
         comparisons.append({'model':name,'in_sample_r2':fit.rsquared,'cv_rmse':float(np.sqrt(np.mean((y-pred)**2)))})
     pd.DataFrame(comparisons).to_csv(ROOT/'results/baselines.csv',index=False)
     metrics['baselines']=comparisons
+    metrics['rank_gap']=gap
     metrics['overlap_sensitivity_r']=float(stats.pearsonr(d[[f'addiction_{i}' for i in [1,3,4,7,8,9,10]]].mean(axis=1),y).statistic)
     (ROOT/'results/environment.txt').write_text('Python '+platform.python_version()+'\n'+'\n'.join(f'{name} {importlib.metadata.version(name)}' for name in ['numpy','pandas','scipy','matplotlib','statsmodels','openpyxl'])+'\n')
     (ROOT/'results/metrics.json').write_text(json.dumps(metrics,indent=2)); print(json.dumps(metrics,indent=2)); print(gs.to_string(index=False))

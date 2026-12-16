@@ -3,13 +3,12 @@ test_processed (test_analysis.TestData.test_processed) ... ok
 test_ranges (test_analysis.TestData.test_ranges) ... ok
 test_scoring (test_analysis.TestData.test_scoring) ... ok
 test_cutoffs (test_simulation.Validation.test_cutoffs) ... ok
-test_invalid_and_duplicate (test_simulation.Validation.test_invalid_and_duplicate) ... /tmp/final_exam_clean/test_simulation.py:12: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
-  out,a=clean(pd.concat(rows,ignore_index=True)); self.assertEqual(a,dict(loaded=10,invalid=8,duplicates=1,retained=1))
-ok
+test_invalid_and_duplicate (test_simulation.Validation.test_invalid_and_duplicate) ... ok
 test_missing_column (test_simulation.Validation.test_missing_column) ... ok
 test_seed (test_simulation.Validation.test_seed) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.425s
+Ran 8 tests in 0.138s
 
 OK
+Using IRW v4.0 (no timestamps).
