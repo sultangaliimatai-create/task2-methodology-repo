@@ -25,4 +25,5 @@ python run_all.py
 The intercept-only baseline, demographic-only model, addiction-only model and combined model use the same five folds; identical response patterns are kept together (seed 2026). CV RMSE is internal validation, not independent external validation. `expected/` contains frozen numeric references; `verify_results.py` checks output agreement and independently recomputes Pearson, alpha and Welch and checks Monte Carlo frequencies. Removing addiction items 2, 5, 6 is an exploratory overlap sensitivity check, not a validated alternative scale.
 
 ## Publication status
-At final audit the original repository was public but GitHub API writes returned HTTP 403. The local package is ready; public release is not yet posted. See `AUDIT_REPORT.md`. Upload the public-only package as `Final_Exam/` and record the actual commit SHA.
+
+The final real-data analysis is published in the Final_Exam directory of this public GitHub repository. Earlier assignments are preserved for transparency and research history.
