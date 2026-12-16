@@ -1,6 +1,6 @@
 # Final Exam — Real Data Research
 
-**Authors:** Imatai Sultangali and Myzappar Shyntas
+**Authors:** Imatai Sultangali and Muzappar Shyntas
 
 The final version of our research uses 571 published student questionnaire records. Synthetic data are used only in a separate Monte Carlo experiment.
 
