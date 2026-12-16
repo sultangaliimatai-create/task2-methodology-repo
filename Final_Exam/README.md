@@ -18,7 +18,7 @@ python run_all.py
 - `results/`: expected empirical outputs.
 - `simulation/`: separate benchmark outputs.
 - `paper/`: IEEE source and PDF.
-- `Final_Pitch.pptx`, `Response_Letter.md`, `Defense_RU_EN.md`: final exam materials.
+- `Final_Pitch.pptx`, `Response_Letter.md`: final exam materials.
 
 
 ## Baselines and checks
