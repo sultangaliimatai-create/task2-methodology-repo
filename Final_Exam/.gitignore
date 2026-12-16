@@ -1,0 +1,9 @@
+data/source.xlsx
+data/processed_english.csv
+results/cv_folds.csv
+__pycache__/
+*.pyc
+.venv/
+paper/*.aux
+paper/*.log
+paper/*.out
